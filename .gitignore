@@ -1,0 +1,51 @@
+# Flutter
+.flutter-plugins
+.flutter-plugins-dependencies
+.dart_tool/
+.packages
+build/
+*.iml
+.idea/
+.metadata
+
+# Android
+local.properties
+*.keystore
+*.jks
+key.properties
+android/.gradle/
+android/app/build/
+android/build/
+
+# iOS
+ios/.symlinks/
+ios/Pods/
+ios/Runner.xcworkspace/
+ios/Flutter/Flutter.framework/
+ios/Flutter/Flutter.podspec
+
+# macOS
+macos/Pods/
+macos/Runner.xcworkspace/
+
+# Web
+web/firebase-messaging-sw.js
+web/manifest.json
+
+# Test
+coverage/
+*.test.html
+*.test.dart.js
+
+# IDE
+.vscode/settings.json
+.vscode/launch.json
+.vscode/tasks.json
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Project
+.claude/
+*.log
