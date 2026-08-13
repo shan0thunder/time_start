@@ -216,7 +216,7 @@ class _DayCell extends StatelessWidget {
           color: isSelected
               ? color
               : isToday
-                  ? color.withOpacity(0.08)
+                  ? color.withValues(alpha:0.08)
                   : null,
           shape: BoxShape.circle,
         ),
@@ -242,7 +242,7 @@ class _DayCell extends StatelessWidget {
                 child: Container(
                   width: 4, height: 4,
                   decoration: BoxDecoration(
-                    color: isSelected ? Colors.white70 : color.withOpacity(0.5),
+                    color: isSelected ? Colors.white70 : color.withValues(alpha:0.5),
                     shape: BoxShape.circle,
                   ),
                 ),
@@ -256,8 +256,8 @@ class _DayCell extends StatelessWidget {
                   padding: const EdgeInsets.all(1),
                   decoration: BoxDecoration(
                     color: isSelected
-                        ? Colors.white.withOpacity(0.3)
-                        : color.withOpacity(0.15),
+                        ? Colors.white.withValues(alpha:0.3)
+                        : color.withValues(alpha:0.15),
                     borderRadius: BorderRadius.circular(4),
                   ),
                   child: Text(

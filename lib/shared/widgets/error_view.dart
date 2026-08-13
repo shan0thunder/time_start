@@ -26,7 +26,7 @@ class ErrorView extends StatelessWidget {
             Icon(
               Icons.error_outline,
               size: 64,
-              color: Colors.red.withOpacity(0.6),
+              color: Colors.red.withValues(alpha:0.6),
             ),
             const SizedBox(height: 16),
             Text(

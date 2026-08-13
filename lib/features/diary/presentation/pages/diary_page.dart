@@ -66,7 +66,7 @@ class _DiaryPageState extends State<DiaryPage> {
           // ──── 分隔线 ────
           Container(
             height: 1,
-            color: Colors.grey.withOpacity(0.15),
+            color: Colors.grey.withValues(alpha:0.15),
           ),
 
           // ──── 日期详情（下半部分，可展开） ────

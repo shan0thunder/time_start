@@ -190,7 +190,7 @@ class _DashboardTab extends StatelessWidget {
               Icon(
                 Icons.timer_off_outlined,
                 size: 56,
-                color: context.textTheme.bodyMedium?.color?.withOpacity(0.3),
+                color: context.textTheme.bodyMedium?.color?.withValues(alpha:0.3),
               ),
               const SizedBox(height: 12),
               Text(

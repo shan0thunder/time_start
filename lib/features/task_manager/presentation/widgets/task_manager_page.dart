@@ -79,7 +79,7 @@ class _TaskManagerPageState extends State<TaskManagerPage> {
             color: isSelected ? color : Colors.transparent,
             borderRadius: BorderRadius.circular(10),
             border: Border.all(
-              color: isSelected ? color : color.withOpacity(0.2),
+              color: isSelected ? color : color.withValues(alpha:0.2),
               width: 1.5,
             ),
           ),
@@ -123,7 +123,7 @@ class _SavedTasksTab extends StatelessWidget {
           children: [
             Icon(Icons.timer_off_outlined,
                 size: 56,
-                color: theme.textTheme.bodyMedium?.color?.withOpacity(0.3)),
+                color: theme.textTheme.bodyMedium?.color?.withValues(alpha:0.3)),
             const SizedBox(height: 12),
             Text('暂无已保存的任务', style: theme.textTheme.bodyMedium),
             const SizedBox(height: 4),
@@ -162,7 +162,7 @@ class _SavedTaskCard extends StatelessWidget {
         margin: EdgeInsets.zero,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(10),
-          side: BorderSide(color: color.withOpacity(0.15)),
+          side: BorderSide(color: color.withValues(alpha:0.15)),
         ),
         child: Padding(
           padding: const EdgeInsets.fromLTRB(16, 14, 12, 14),
@@ -207,7 +207,7 @@ class _SavedTaskCard extends StatelessWidget {
                 icon: const Icon(Icons.play_arrow_rounded, size: 16),
                 label: const Text('使用', style: TextStyle(fontSize: 12)),
                 style: FilledButton.styleFrom(
-                  backgroundColor: color.withOpacity(0.12),
+                  backgroundColor: color.withValues(alpha:0.12),
                   foregroundColor: color,
                   padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
                   minimumSize: Size.zero,
@@ -284,7 +284,7 @@ class _SavedTaskCard extends StatelessWidget {
       0xFFA29BFE: '淡紫',
       0xFF55EFC4: '薄荷',
     };
-    return colors[c.value] ?? '';
+    return colors[c.toARGB32()] ?? '';
   }
 }
 
@@ -327,7 +327,7 @@ class _ModulesTab extends StatelessWidget {
                       Icon(Icons.dashboard_customize_outlined,
                           size: 56,
                           color: theme.textTheme.bodyMedium?.color
-                              ?.withOpacity(0.3)),
+                              ?.withValues(alpha:0.3)),
                       const SizedBox(height: 12),
                       Text('暂无模块', style: theme.textTheme.bodyMedium),
                       const SizedBox(height: 4),
@@ -381,7 +381,7 @@ class _ModuleCard extends StatelessWidget {
         margin: EdgeInsets.zero,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(10),
-          side: BorderSide(color: color.withOpacity(0.15)),
+          side: BorderSide(color: color.withValues(alpha:0.15)),
         ),
         child: Padding(
           padding: const EdgeInsets.fromLTRB(16, 14, 12, 14),
@@ -392,7 +392,7 @@ class _ModuleCard extends StatelessWidget {
                 width: 40,
                 height: 40,
                 decoration: BoxDecoration(
-                  color: color.withOpacity(0.1),
+                  color: color.withValues(alpha:0.1),
                   borderRadius: BorderRadius.circular(8),
                 ),
                 child: Icon(Icons.dashboard_customize,
@@ -424,7 +424,7 @@ class _ModuleCard extends StatelessWidget {
                 icon: const Icon(Icons.play_arrow_rounded, size: 16),
                 label: const Text('使用', style: TextStyle(fontSize: 12)),
                 style: FilledButton.styleFrom(
-                  backgroundColor: color.withOpacity(0.12),
+                  backgroundColor: color.withValues(alpha:0.12),
                   foregroundColor: color,
                   padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
                   minimumSize: Size.zero,

@@ -116,7 +116,7 @@ class AppTheme {
           ),
           backgroundColor: AppColors.primary,
           foregroundColor: Colors.white,
-          shadowColor: AppColors.primary.withOpacity(0.3),
+          shadowColor: AppColors.primary.withValues(alpha:0.3),
           textStyle: const TextStyle(
             fontSize: 15,
             fontWeight: FontWeight.w600,
@@ -199,7 +199,7 @@ class AppTheme {
           borderRadius: BorderRadius.circular(12),
         ),
         elevation: 4,
-        shadowColor: Colors.black.withOpacity(0.1),
+        shadowColor: Colors.black.withValues(alpha:0.1),
       ),
 
       // ──── 底部弹窗 ────
@@ -389,7 +389,7 @@ class AppTheme {
           borderRadius: BorderRadius.circular(12),
         ),
         elevation: 4,
-        shadowColor: Colors.black.withOpacity(0.3),
+        shadowColor: Colors.black.withValues(alpha:0.3),
       ),
 
       bottomSheetTheme: const BottomSheetThemeData(

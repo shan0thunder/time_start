@@ -65,6 +65,6 @@ class AppColors {
   );
 
   // ──── 阴影色 ────
-  static Color shadowLight(double opacity) => Colors.black.withOpacity(opacity);
-  static Color shadowDark(double opacity) => Colors.black.withOpacity(opacity);
+  static Color shadowLight(double opacity) => Colors.black.withValues(alpha:opacity);
+  static Color shadowDark(double opacity) => Colors.black.withValues(alpha:opacity);
 }

@@ -36,19 +36,19 @@ class TimerCard extends StatelessWidget {
     final shellShadow = isRunning
         ? [
             BoxShadow(
-              color: color.withOpacity(0.15),
+              color: color.withValues(alpha:0.15),
               blurRadius: 12,
               offset: const Offset(0, 4),
             ),
             BoxShadow(
-              color: color.withOpacity(0.08),
+              color: color.withValues(alpha:0.08),
               blurRadius: 24,
               offset: const Offset(0, 8),
             ),
           ]
         : [
             BoxShadow(
-              color: Colors.black.withOpacity(isDark ? 0.2 : 0.06),
+              color: Colors.black.withValues(alpha:isDark ? 0.2 : 0.06),
               blurRadius: 8,
               offset: const Offset(0, 2),
             ),
@@ -56,9 +56,9 @@ class TimerCard extends StatelessWidget {
 
     // 外壳背景色
     final shellBg = isCompleted
-        ? AppColors.successLight.withOpacity(0.4)
+        ? AppColors.successLight.withValues(alpha:0.4)
         : isRunning
-            ? color.withOpacity(0.06)
+            ? color.withValues(alpha:0.06)
             : isDark
                 ? AppColors.shellDark
                 : AppColors.shellLight;
@@ -160,7 +160,7 @@ class TimerCard extends StatelessWidget {
                                 child: LinearProgressIndicator(
                                   value: progress,
                                   minHeight: 4,
-                                  backgroundColor: color.withOpacity(0.1),
+                                  backgroundColor: color.withValues(alpha:0.1),
                                   valueColor: AlwaysStoppedAnimation<Color>(
                                     isCompleted ? AppColors.success : color,
                                   ),
@@ -180,7 +180,7 @@ class TimerCard extends StatelessWidget {
                                   fontWeight: FontWeight.w600,
                                   color: isCompleted
                                       ? AppColors.success
-                                      : color.withOpacity(0.8),
+                                      : color.withValues(alpha:0.8),
                                 ),
                               ),
                             ),
@@ -260,7 +260,7 @@ class _ControlButton extends StatelessWidget {
       case TimerStatus.paused:
         icon = Icons.play_arrow_rounded;
         onPressed = () => provider.resumeTimer(timer.id);
-        bgColor = color.withOpacity(0.1);
+        bgColor = color.withValues(alpha:0.1);
         iconColor = color;
         break;
       case TimerStatus.completed:
@@ -273,7 +273,7 @@ class _ControlButton extends StatelessWidget {
       default:
         icon = Icons.play_arrow_rounded;
         onPressed = () => provider.startTimer(timer.id);
-        bgColor = color.withOpacity(0.1);
+        bgColor = color.withValues(alpha:0.1);
         iconColor = color;
         break;
     }
@@ -289,7 +289,7 @@ class _ControlButton extends StatelessWidget {
           boxShadow: status == TimerStatus.running
               ? [
                   BoxShadow(
-                    color: color.withOpacity(0.3),
+                    color: color.withValues(alpha:0.3),
                     blurRadius: 8,
                     offset: const Offset(0, 2),
                   ),

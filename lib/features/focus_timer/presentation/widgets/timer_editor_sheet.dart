@@ -189,7 +189,7 @@ class _TimerEditorSheetState extends State<TimerEditorSheet> {
       spacing: 12,
       runSpacing: 12,
       children: colors.map((color) {
-        final isSelected = _selectedColor.value == color.value;
+        final isSelected = _selectedColor.toARGB32() == color.toARGB32();
         return GestureDetector(
           onTap: () => setState(() => _selectedColor = color),
           child: Container(
@@ -204,7 +204,7 @@ class _TimerEditorSheetState extends State<TimerEditorSheet> {
               boxShadow: isSelected
                   ? [
                       BoxShadow(
-                        color: color.withOpacity(0.5),
+                        color: color.withValues(alpha:0.5),
                         blurRadius: 8,
                         spreadRadius: 1,
                       ),

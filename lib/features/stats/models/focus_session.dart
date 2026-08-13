@@ -30,7 +30,7 @@ class FocusSession {
   Map<String, dynamic> toJson() => {
         'id': id,
         'timerName': timerName,
-        'timerColorValue': timerColor.value,
+        'timerColorValue': timerColor.toARGB32(),
         'maxDurationSeconds': maxDuration.inSeconds,
         'actualDurationSeconds': actualDuration.inSeconds,
         'completedAt': completedAt.toIso8601String(),

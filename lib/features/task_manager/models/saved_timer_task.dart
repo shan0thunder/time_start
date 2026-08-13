@@ -31,7 +31,7 @@ class SavedTimerTask {
         'id': id,
         'name': name,
         'maxDurationSeconds': maxDuration.inSeconds,
-        'timerColorValue': timerColor.value,
+        'timerColorValue': timerColor.toARGB32(),
       };
 
   factory SavedTimerTask.fromJson(Map<String, dynamic> json) {

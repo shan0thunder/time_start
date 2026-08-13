@@ -97,7 +97,7 @@ class _DiaryEditorSheetState extends State<DiaryEditorSheet> {
                     padding: const EdgeInsets.all(6),
                     decoration: BoxDecoration(
                       color: isSelected
-                          ? theme.colorScheme.primary.withOpacity(0.1)
+                          ? theme.colorScheme.primary.withValues(alpha:0.1)
                           : null,
                       borderRadius: BorderRadius.circular(8),
                       border: isSelected

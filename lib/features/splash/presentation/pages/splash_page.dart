@@ -55,7 +55,7 @@ class _SplashPageState extends State<SplashPage> {
                 borderRadius: BorderRadius.circular(24),
                 boxShadow: [
                   BoxShadow(
-                    color: Colors.black.withOpacity(0.2),
+                    color: Colors.black.withValues(alpha:0.2),
                     blurRadius: 30,
                     offset: const Offset(0, 10),
                   ),
@@ -87,7 +87,7 @@ class _SplashPageState extends State<SplashPage> {
               '高效管理你的时间',
               style: TextStyle(
                 fontSize: 16,
-                color: Colors.white.withOpacity(0.85),
+                color: Colors.white.withValues(alpha:0.85),
                 letterSpacing: 0.5,
               ),
             ),
@@ -101,7 +101,7 @@ class _SplashPageState extends State<SplashPage> {
               child: CircularProgressIndicator(
                 strokeWidth: 3,
                 valueColor: AlwaysStoppedAnimation<Color>(
-                  Colors.white.withOpacity(0.9),
+                  Colors.white.withValues(alpha:0.9),
                 ),
               ),
             ),

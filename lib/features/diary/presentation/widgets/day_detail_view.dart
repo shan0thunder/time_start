@@ -102,7 +102,7 @@ class DayDetailView extends StatelessWidget {
                       Icon(Icons.auto_stories_outlined,
                           size: 36,
                           color: theme.textTheme.bodyMedium?.color
-                              ?.withOpacity(0.3)),
+                              ?.withValues(alpha:0.3)),
                       const SizedBox(height: 8),
                       Text('今天还没有写日记',
                           style: theme.textTheme.bodyMedium),

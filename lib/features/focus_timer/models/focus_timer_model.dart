@@ -143,7 +143,7 @@ class FocusTimerModel {
         'id': id,
         'name': name,
         'maxDurationSeconds': maxDuration.inSeconds,
-        'timerColorValue': timerColor.value,
+        'timerColorValue': timerColor.toARGB32(),
         'status': status.name,
         'accumulatedSeconds': accumulated.inSeconds,
         if (savedTaskId != null) 'savedTaskId': savedTaskId,

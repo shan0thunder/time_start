@@ -80,7 +80,7 @@ class _SettingsPageState extends State<SettingsPage> {
             trailing: Switch(
               value: _notificationsEnabled,
               onChanged: (value) => _toggleNotifications(value),
-              activeColor: AppColors.primary,
+              activeThumbColor: AppColors.primary,
             ),
           ),
           const Divider(height: 1),
@@ -92,7 +92,7 @@ class _SettingsPageState extends State<SettingsPage> {
             trailing: Switch(
               value: _vibrationEnabled,
               onChanged: (value) => _toggleVibration(value),
-              activeColor: AppColors.primary,
+              activeThumbColor: AppColors.primary,
             ),
           ),
           const SizedBox(height: 24),
@@ -133,7 +133,7 @@ class _SettingsPageState extends State<SettingsPage> {
                   Container(
                     padding: const EdgeInsets.all(8),
                     decoration: BoxDecoration(
-                      color: AppColors.primary.withOpacity(0.1),
+                      color: AppColors.primary.withValues(alpha:0.1),
                       borderRadius: BorderRadius.circular(8),
                     ),
                     child: const Icon(Icons.info_outline,
@@ -216,7 +216,7 @@ class _SettingsPageState extends State<SettingsPage> {
       leading: Container(
         padding: const EdgeInsets.all(8),
         decoration: BoxDecoration(
-          color: AppColors.primary.withOpacity(0.1),
+          color: AppColors.primary.withValues(alpha:0.1),
           borderRadius: BorderRadius.circular(8),
         ),
         child: Icon(icon, color: AppColors.primary, size: 20),

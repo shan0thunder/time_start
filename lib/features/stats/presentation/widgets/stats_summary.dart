@@ -31,7 +31,7 @@ class StatsSummary extends StatelessWidget {
                 Text(
                   '今日专注',
                   style: TextStyle(
-                    color: Colors.white.withOpacity(0.8),
+                    color: Colors.white.withValues(alpha:0.8),
                     fontSize: 12,
                   ),
                 ),
@@ -51,7 +51,7 @@ class StatsSummary extends StatelessWidget {
           Container(
             width: 1,
             height: 32,
-            color: Colors.white.withOpacity(0.2),
+            color: Colors.white.withValues(alpha:0.2),
           ),
           Expanded(
             child: Center(
@@ -68,7 +68,7 @@ class StatsSummary extends StatelessWidget {
                   Text(
                     '已完成',
                     style: TextStyle(
-                      color: Colors.white.withOpacity(0.8),
+                      color: Colors.white.withValues(alpha:0.8),
                       fontSize: 12,
                     ),
                   ),
@@ -79,7 +79,7 @@ class StatsSummary extends StatelessWidget {
           Container(
             width: 1,
             height: 32,
-            color: Colors.white.withOpacity(0.2),
+            color: Colors.white.withValues(alpha:0.2),
           ),
           Expanded(
             child: Center(
@@ -96,7 +96,7 @@ class StatsSummary extends StatelessWidget {
                   Text(
                     '累计',
                     style: TextStyle(
-                      color: Colors.white.withOpacity(0.8),
+                      color: Colors.white.withValues(alpha:0.8),
                       fontSize: 12,
                     ),
                   ),
