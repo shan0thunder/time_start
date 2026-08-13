@@ -19,6 +19,12 @@ class FocusTimerProvider extends ChangeNotifier {
   void Function(String name, Color color, Duration max, Duration actual)?
       onTimerCompleted;
 
+  /// 已处理的完成事件 ID 集合，防止重复记录
+  final Set<String> _handledCompletionIds = {};
+
+  /// 通知更新节流计数器
+  int _notificationThrottle = 0;
+
   FocusTimerProvider() {
     _initNotificationService();
     _loadTimers();
@@ -123,6 +129,8 @@ class FocusTimerProvider extends ChangeNotifier {
     if (timer.status == TimerStatus.completed) {
       timer.reset();
     }
+    // 新一次运行前清除旧的完成标记，避免防重复守卫残留
+    _handledCompletionIds.remove(id);
     timer.start();
     _activeTimerId = id;
     _startTick();
@@ -177,6 +185,10 @@ class FocusTimerProvider extends ChangeNotifier {
 
   /// 停止计时器（结束计时）
   Future<void> stopTimer(String id) async {
+    // 防止重复完成回调
+    if (_handledCompletionIds.contains(id)) return;
+    _handledCompletionIds.add(id);
+
     final timer = _timers.firstWhere((t) => t.id == id);
     final completedName = timer.name;
     final completedColor = timer.timerColor;
@@ -206,6 +218,7 @@ class FocusTimerProvider extends ChangeNotifier {
   /// 重置计时器
   Future<void> resetTimer(String id) async {
     final timer = _timers.firstWhere((t) => t.id == id);
+    _handledCompletionIds.remove(id); // 重置后允许重新计时并再次触发完成
     timer.reset();
     if (_activeTimerId == id) {
       _activeTimerId = null;
@@ -285,6 +298,13 @@ class FocusTimerProvider extends ChangeNotifier {
 
     // 检查是否到达设定时长
     if (timer.elapsed >= timer.maxDuration) {
+      // 防止重复完成回调
+      if (_handledCompletionIds.contains(timer.id)) {
+        _stopTickIfNoActive();
+        return;
+      }
+      _handledCompletionIds.add(timer.id);
+
       final completedName = timer.name;
       final completedColor = timer.timerColor;
       final completedMax = timer.maxDuration;
@@ -309,8 +329,12 @@ class FocusTimerProvider extends ChangeNotifier {
       return;
     }
 
-    // 更新通知
-    _notifService.showTimerNotification(timer);
+    // 节流更新通知：每 5 秒刷新一次，减少 IPC 开销
+    _notificationThrottle++;
+    if (_notificationThrottle >= 5) {
+      _notificationThrottle = 0;
+      _notifService.showTimerNotification(timer);
+    }
     notifyListeners();
   }
 

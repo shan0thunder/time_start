@@ -31,7 +31,8 @@ class DayDetailView extends StatelessWidget {
 
     return Padding(
       padding: const EdgeInsets.all(16),
-      child: Column(
+      child: SingleChildScrollView(
+        child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           // ──── 日期标题 + 写日记按钮 ────
@@ -134,7 +135,8 @@ class DayDetailView extends StatelessWidget {
             )
           else
             ...sessions.map((s) => _SessionCard(session: s)),
-        ],
+          ],
+        ),
       ),
     );
   }

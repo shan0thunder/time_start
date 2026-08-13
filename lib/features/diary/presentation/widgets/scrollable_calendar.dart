@@ -25,7 +25,7 @@ class ScrollableCalendar extends StatefulWidget {
 class _ScrollableCalendarState extends State<ScrollableCalendar> {
   late ScrollController _scrollController;
   late int _todayMonthIndex;
-  static const double _monthHeight = 290.0;
+  double _monthHeight = 300.0;
 
   // 月份范围：前后 24 个月
   static const int _monthRange = 24;
@@ -37,9 +37,13 @@ class _ScrollableCalendarState extends State<ScrollableCalendar> {
     _baseDate = DateTime(DateTime.now().year, DateTime.now().month - _monthRange, 1);
     _todayMonthIndex = _monthRange; // 当前月在列表中间
 
-    _scrollController = ScrollController(
-      initialScrollOffset: _todayMonthIndex * _monthHeight,
-    );
+    _scrollController = ScrollController();
+    // 在首帧后调整到当天位置（此时能获取屏幕尺寸）
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      final width = context.size?.width ?? 360;
+      _monthHeight = _computeMonthHeight(width);
+      _scrollController.jumpTo(_todayMonthIndex * _monthHeight);
+    });
   }
 
   @override
@@ -53,8 +57,19 @@ class _ScrollableCalendarState extends State<ScrollableCalendar> {
   DateTime _monthAt(int index) =>
       DateTime(_baseDate.year, _baseDate.month + index, 1);
 
+  /// 根据屏幕宽度计算月份高度
+  /// 公式：68 + 6 * cellWidth，cellWidth ≈ (屏幕宽 - 32px padding) / 7
+  double _computeMonthHeight(double screenWidth) {
+    final cellSize = (screenWidth - 32) / 7;
+    return 68 + 6 * cellSize;
+  }
+
   @override
   Widget build(BuildContext context) {
+    // 实时计算以响应屏幕变化
+    final width = MediaQuery.of(context).size.width;
+    _monthHeight = _computeMonthHeight(width);
+
     return ListView.builder(
       controller: _scrollController,
       padding: const EdgeInsets.symmetric(horizontal: 16),

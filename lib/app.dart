@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:provider/provider.dart';
 
 import 'core/theme/app_theme.dart';
@@ -32,6 +33,7 @@ class App extends StatelessWidget {
             Locale('zh', 'CN'),
             Locale('en', 'US'),
           ],
+          localizationsDelegates: GlobalMaterialLocalizations.delegates,
         );
       },
     );

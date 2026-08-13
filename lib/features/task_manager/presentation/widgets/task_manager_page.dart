@@ -7,6 +7,7 @@ import '../../../../core/constants/app_constants.dart';
 import '../../../../core/utils/extensions.dart';
 import '../../../focus_timer/providers/focus_timer_provider.dart';
 import '../../models/saved_timer_task.dart';
+import '../../models/timer_module.dart';
 import '../../providers/task_manager_provider.dart';
 import 'module_create_sheet.dart';
 
@@ -362,7 +363,7 @@ class _ModulesTab extends StatelessWidget {
 
 /// 模块卡片
 class _ModuleCard extends StatelessWidget {
-  final dynamic module; // TimerModule
+  final TimerModule module;
 
   const _ModuleCard({required this.module});
 

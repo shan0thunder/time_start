@@ -14,6 +14,7 @@ local.properties
 *.jks
 key.properties
 android/.gradle/
+android/.kotlin/
 android/app/build/
 android/build/
 
